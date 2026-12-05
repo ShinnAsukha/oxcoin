@@ -1,0 +1,74 @@
+diff --git a/src/pow.cpp b/src/pow.cpp
+index 9a9f4e5..a2b9874 100644
+--- a/src/pow.cpp
++++ b/src/pow.cpp
+@@ -84,6 +84,53 @@ unsigned int CalculateNextWorkRequired(const CBlockIndex* pindexLast, int64_t nF
+     return bnNew.GetCompact();
+ }
+ 
++uint32_t CalculateASERT(const arith_uint256& refTarget,
++                        const int64_t nPowTargetSpacing,
++                        const int64_t nTimeDiff,
++                        const int64_t nHeightDiff,
++                        const arith_uint256& powLimit,
++                        const int64_t nHalfLife) noexcept
++{
++    static constexpr int64_t RBITS = 16;
++    static constexpr int64_t RADIX = int64_t(1) << RBITS;
++
++    assert(refTarget > 0 && refTarget <= powLimit);
++    assert(nHalfLife > 0);
++
++    const int64_t exponent = ((nTimeDiff - nPowTargetSpacing * (nHeightDiff + 1)) * RADIX) / nHalfLife;
++    int64_t shifts = exponent >> RBITS;
++    const uint64_t frac = static_cast<uint64_t>(exponent - (shifts * RADIX));
++    assert(frac < static_cast<uint64_t>(RADIX));
++
++    const uint64_t factor = 65536ULL + (
++        (195766423245049ULL * frac
++         + 971821376ULL * frac * frac
++         + 5127ULL * frac * frac * frac
++         + (1ULL << 47)) >> 48);
++
++    arith_uint256 nextTarget = refTarget * factor;
++    shifts -= RBITS;
++    if (shifts < 0) {
++        nextTarget >>= static_cast<unsigned int>(-shifts);
++    } else {
++        const uint32_t shifts32 = static_cast<uint32_t>(shifts);
++        arith_uint256 nextTargetShifted = nextTarget << shifts32;
++        if ((nextTargetShifted >> shifts32) != nextTarget || nextTargetShifted > powLimit) {
++            nextTarget = powLimit;
++        } else {
++            nextTarget = nextTargetShifted;
++        }
++    }
++
++    if (nextTarget == 0) {
++        return arith_uint256(1).GetCompact();
++    }
++    if (nextTarget > powLimit) {
++        nextTarget = powLimit;
++    }
++    return nextTarget.GetCompact();
++}
++
+ // Check that on difficulty adjustments, the new difficulty does not increase
+ // or decrease beyond the permitted limits.
+ bool PermittedDifficultyTransition(const Consensus::Params& params, int64_t height, uint32_t old_nbits, uint32_t new_nbits)
+diff --git a/src/pow.h b/src/pow.h
+index 26004c4..a71e682 100644
+--- a/src/pow.h
++++ b/src/pow.h
+@@ -29,6 +29,11 @@ std::optional<arith_uint256> DeriveTarget(unsigned int nBits, uint256 pow_limit)
+ unsigned int GetNextWorkRequired(const CBlockIndex* pindexLast, const CBlockHeader *pblock, const Consensus::Params&);
+ unsigned int CalculateNextWorkRequired(const CBlockIndex* pindexLast, int64_t nFirstBlockTime, const Consensus::Params&);
+ 
++/**
++ * OXCoin ASERT (aserti3-2d) integer-only reference calculation (zero floating-point).
++ */
++uint32_t CalculateASERT(const arith_uint256& refTarget, int64_t nPowTargetSpacing, int64_t nTimeDiff, int64_t nHeightDiff, const arith_uint256& powLimit, int64_t nHalfLife) noexcept;
++
+ /** Check whether a block hash satisfies the proof-of-work requirement specified by nBits */
+ bool CheckProofOfWork(uint256 hash, unsigned int nBits, const Consensus::Params&);
+ bool CheckProofOfWorkImpl(uint256 hash, unsigned int nBits, const Consensus::Params&);

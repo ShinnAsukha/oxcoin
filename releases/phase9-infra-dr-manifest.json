@@ -1,0 +1,16 @@
+{
+  "release": "oxcoin-phase9-infra-dr",
+  "version": "v0.9.0-regtest",
+  "created_at_utc": "2026-12-04T23:07:33Z",
+  "status": "REGTEST_ONLY_NOT_MAINNET",
+  "verification": {
+    "all_9_go_modules": "PASS",
+    "dr_utxo_set_verify": "PASS"
+  },
+  "sha256_checksums": {
+    "infrastructure/docker/docker-compose.testnet.yml": "c2d1cf30a9baa079fc5402da6137a2fe3f4633cff9134ab67dee581c3b5352a6",
+    "infrastructure/monitoring/prometheus.yml": "a1548cd41cecdff48b6148258afa4eb82dc6d843c27408a5c03d808ab777f043",
+    "scripts/verify_dr_backup.py": "44a8824734c562e33a830ab1049595af57f5eaa13ded5f346ddc62fa0345cf8b",
+    "tests/test_phase9_infra_dr.py": "f3ec05febaab950e8c1685eb50ebc53d1a50da5ab6eaaec7daeb01003e17700a"
+  }
+}

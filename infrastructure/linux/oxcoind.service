@@ -1,0 +1,21 @@
+[Unit]
+Description=OXCoin Core Daemon (oxcoind)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=oxcoin
+Group=oxcoin
+Type=simple
+ExecStart=/usr/local/bin/oxcoind -datadir=/var/lib/oxcoin -conf=/etc/oxcoin/oxcoin.conf -printtoconsole
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/oxcoin
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
+

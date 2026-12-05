@@ -1,0 +1,22 @@
+{
+  "target_name": "OXCoin",
+  "target_ticker": "OXC",
+  "organization": "OX Systems",
+  "checked_categories": [
+    "CoinMarketCap",
+    "CoinGecko",
+    "GitHub",
+    "Exchanges",
+    "TURKPATENT",
+    "WIPO Global Brand Database",
+    "Domain Registries"
+  ],
+  "known_candidates": [
+    {"name": "OX Coin", "ticker": "OX", "type": "name_similarity"},
+    {"name": "OilXCoin", "ticker": "OXC", "type": "ticker_collision"},
+    {"name": "OrdexCoin", "ticker": "OXC", "type": "ticker_collision"}
+  ],
+  "legal_clearance_status": "LEGAL_REVIEW_PENDING",
+  "network_identity_locked": true
+}
+

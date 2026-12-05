@@ -1,0 +1,19 @@
+services:
+  oxc-public-api:
+    image: golang:1.27-alpine
+    working_dir: /workspace/public-api
+    command: ["go", "run", "./cmd/public-api", "-network", "regtest", "-rpc-url", "http://oxc-node-1:29443", "-listen", "0.0.0.0:19410"]
+    volumes:
+      - ../..:/workspace
+    ports:
+      - "19410:19410"
+
+  oxc-node-agent:
+    image: golang:1.27-alpine
+    working_dir: /workspace/node-agent
+    command: ["go", "run", "./cmd/node-agent", "-rpc-url", "http://oxc-node-1:29443", "-listen", "0.0.0.0:19420"]
+    volumes:
+      - ../..:/workspace
+    ports:
+      - "19420:19420"
+

@@ -1,0 +1,106 @@
+services:
+  oxc-mainnet-node:
+    image: oxcoin/core:v32.1-oxc1
+    container_name: oxc-mainnet-node
+    restart: unless-stopped
+    command:
+      - -server=1
+      - -listen=1
+      - -txindex=1
+      - -rpcuser=${OXC_MAINNET_RPC_USER:?OXC_MAINNET_RPC_USER is required}
+      - -rpcpassword=${OXC_MAINNET_RPC_PASS:?OXC_MAINNET_RPC_PASS is required}
+      - -rpcbind=0.0.0.0
+      - -rpcallowip=172.16.0.0/12
+      - -port=19333
+      - -rpcport=19332
+      - -printtoconsole=1
+    ports:
+      - "19333:19333"
+      - "127.0.0.1:19332:19332"
+    volumes:
+      - oxc-mainnet-data:/home/oxcoin/.oxcoin
+    networks:
+      - oxc-mainnet-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "5"
+
+  oxc-mainnet-public-api:
+    image: golang:1.27-alpine
+    container_name: oxc-mainnet-public-api
+    depends_on:
+      - oxc-mainnet-node
+    restart: unless-stopped
+    working_dir: /workspace/public-api
+    command:
+      - go
+      - run
+      - ./cmd/public-api
+      - -network=mainnet
+      - -rpc-url=http://oxc-mainnet-node:19332
+      - -rpc-user=${OXC_MAINNET_RPC_USER:?required}
+      - -rpc-pass=${OXC_MAINNET_RPC_PASS:?required}
+      - -listen=0.0.0.0:19410
+      - -rps=20
+      - -burst=40
+    ports:
+      - "127.0.0.1:19410:19410"
+    volumes:
+      - ../..:/workspace:ro
+    networks:
+      - oxc-mainnet-net
+
+  oxc-mainnet-mining-pool:
+    image: golang:1.27-alpine
+    container_name: oxc-mainnet-mining-pool
+    restart: unless-stopped
+    working_dir: /workspace/mining-pool
+    command:
+      - go
+      - run
+      - ./cmd/pool
+      - -listen=0.0.0.0:19350
+      - -state=/pool-data/mainnet-ledger.json
+    ports:
+      - "127.0.0.1:19350:19350"
+    volumes:
+      - ../..:/workspace:ro
+      - oxc-mainnet-pool-data:/pool-data
+    networks:
+      - oxc-mainnet-net
+
+  oxc-mainnet-mining-gateway:
+    image: golang:1.27-alpine
+    container_name: oxc-mainnet-mining-gateway
+    depends_on:
+      - oxc-mainnet-node
+      - oxc-mainnet-mining-pool
+    restart: unless-stopped
+    working_dir: /workspace/mining-gateway
+    command:
+      - go
+      - run
+      - ./cmd/gateway
+      - -listen=0.0.0.0:3333
+      - -rpc-url=http://oxc-mainnet-node:19332
+      - -rpc-user=${OXC_MAINNET_RPC_USER:?required}
+      - -rpc-pass=${OXC_MAINNET_RPC_PASS:?required}
+      - -payout-address=${OXC_POOL_PAYOUT_ADDR:?OXC_POOL_PAYOUT_ADDR (oxc1...) is required}
+      - -pool-url=http://oxc-mainnet-mining-pool:19350
+    ports:
+      - "3333:3333"
+    volumes:
+      - ../..:/workspace:ro
+    networks:
+      - oxc-mainnet-net
+
+volumes:
+  oxc-mainnet-data:
+  oxc-mainnet-pool-data:
+
+networks:
+  oxc-mainnet-net:
+    driver: bridge
+

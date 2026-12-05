@@ -1,0 +1,28 @@
+{
+  "release": "oxcoin-phase12-production-upgrade",
+  "version": "v0.12.0-regtest",
+  "created_at_utc": "2026-12-05T11:05:30Z",
+  "status": "REGTEST_ONLY_NOT_MAINNET",
+  "verification": {
+    "indexer_go_tests": "PASS",
+    "public_api_go_tests": "PASS",
+    "go_sdk_tests": "PASS",
+    "phase12_integration": "PASS"
+  },
+  "sha256_checksums": {
+    "indexer/pkg/rpc/client.go": "43703388dece72636c0a3d97fe53ca9e2b214e4ac57040472f8f12e7f7272e08",
+    "indexer/pkg/store/store.go": "ffc5177272e87e233ea1dc5cdef46ea0abc2f50a825fc18797599ccb4fc5519e",
+    "indexer/pkg/store/store_test.go": "51123dece982e833d9ce2c51596be4bfc079826afb401c6024238e5e8991edc1",
+    "indexer/cmd/indexer/main.go": "d930e82480010cefec2e67de682001ee750d73644856547adf4c578d4091fc66",
+    "public-api/internal/server/server.go": "3f53dce6fff30fd62503091c297d3470e6c86a99e5b38b3d4cd62e85a264efab",
+    "public-api/cmd/public-api/main.go": "ce32615c0315849ef97bc26ae702d7789ee7541c21845a25b64046fc48a18a31",
+    "explorer/index.html": "51d8220ed34e15f084c6e721831c0e130f84b5c61d69c5ec864ba27dee2cc883",
+    "developer-sdk/openapi.yaml": "9d839b8058ee10124c318d4452e976a446fbe20a978effa4cf865e67973916a5",
+    "developer-sdk/go/go.mod": "752b1cd04cd188449b0e3e6fdb40e880e5f528073756232b8828ef3b19aed033",
+    "developer-sdk/go/client.go": "7572e81848bf645a2a7bce5dca68ae79a68212ae7f5c2bba7768f8b0d7430f7a",
+    "developer-sdk/go/client_test.go": "29f4a552c1d9d4c28f3d15da0313fba04b5a785817ba381fe24dc506e64183f6",
+    "developer-sdk/js/oxcoin_sdk.mjs": "f0d542820b9021178edff1155422b9abaf502acecf223946627f3a31175d2c28",
+    "infrastructure/docker/docker-compose.testnet.yml": "8cab5c99786d7ceefec735283c4772e4d0a8b354708f27d740065e30be25ddc4",
+    "tests/test_phase12_production_upgrade.py": "6d00242e5ff9baef90c78b628cc33a5f5b115f80d01edd886d5e1c4f25d04bac"
+  }
+}

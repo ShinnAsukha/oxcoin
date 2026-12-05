@@ -1,0 +1,21 @@
+{
+  "generated_at_utc": "2026-12-05T11:18:00Z",
+  "upstream_commit": "f0de87f040621468b956f01f526a43a010310501",
+  "modules": {
+    "blockchain-core": "VERIFIED",
+    "wallet-core": "VERIFIED",
+    "wallet-desktop": "PARTIALLY_IMPLEMENTED",
+    "wallet-web": "VERIFIED",
+    "indexer": "VERIFIED",
+    "public-api": "PARTIALLY_IMPLEMENTED",
+    "admin-api": "PARTIALLY_IMPLEMENTED",
+    "node-agent": "PARTIALLY_IMPLEMENTED",
+    "mining-gateway": "PARTIALLY_IMPLEMENTED",
+    "mining-pool": "VERIFIED",
+    "merged-mining": "PARTIALLY_IMPLEMENTED",
+    "developer-sdk": "VERIFIED",
+    "explorer": "PARTIALLY_IMPLEMENTED",
+    "infrastructure": "VERIFIED"
+  }
+}
+

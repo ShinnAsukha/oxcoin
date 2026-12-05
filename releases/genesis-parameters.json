@@ -1,0 +1,46 @@
+{
+  "networks": [
+    {
+      "network": "mainnet",
+      "hrp": "oxc",
+      "magic": "OXCM",
+      "p2p_port": 19333,
+      "rpc_port": 19332,
+      "time": 1796428800,
+      "nonce": 293845,
+      "bits": 503543726,
+      "merkle_root": "c2d74ace553d235eb17dd35035b2bf92dbb6c4b965bd456ede8b60e74b239b13",
+      "expected_hash": "00000204e7100e35a3e8c80471c808e1fe1c9b40588459b95d6ba2ea938167bc",
+      "bits_hex": "0x1e0377ae",
+      "pow_valid": true
+    },
+    {
+      "network": "testnet",
+      "hrp": "toxc",
+      "magic": "OXCT",
+      "p2p_port": 29333,
+      "rpc_port": 29332,
+      "time": 1796428801,
+      "nonce": 10532879,
+      "bits": 503543726,
+      "merkle_root": "ad1f4c1d76d65048f64b40ea631062d623ce1ebbf4cab7c6280ea2cc4608fd68",
+      "expected_hash": "0000005fea83a0ada46db01351e2178ce523cdc5a1b0ed6773ec051a76a5e408",
+      "bits_hex": "0x1e0377ae",
+      "pow_valid": true
+    },
+    {
+      "network": "regtest",
+      "hrp": "roxc",
+      "magic": "OXCR",
+      "p2p_port": 29444,
+      "rpc_port": 29443,
+      "time": 1796428802,
+      "nonce": 0,
+      "bits": 545259519,
+      "merkle_root": "ff57462a89ea19cd6912d99256680266c781b3369272f06927d86098620f28fb",
+      "expected_hash": "5fc2814319449273a4f39c8101f72704b879d8ae87551369e9ad6ff3115ec070",
+      "bits_hex": "0x207fffff",
+      "pow_valid": true
+    }
+  ]
+}

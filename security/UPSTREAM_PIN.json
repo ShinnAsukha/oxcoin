@@ -1,0 +1,19 @@
+{
+  "project": "OXCoin",
+  "ticker": "OXC",
+  "upstream": {
+    "name": "Bitcoin Core",
+    "repository": "https://github.com/bitcoin/bitcoin.git",
+    "release_tag": "v32.1",
+    "tag_object_sha1": "94f59fa45ea443882655625f4a647608274453e2",
+    "commit_sha1": "f0de87f040621468b956f01f526a43a010310501",
+    "verified_at_utc": "2026-12-04T21:55:00Z",
+    "verification_method": "git ls-remote + bitcoincore.org official release check"
+  },
+  "policy": {
+    "allow_floating_master": false,
+    "require_minimal_auditable_patches": true,
+    "preserve_upstream_license_and_copyright": true
+  }
+}
+

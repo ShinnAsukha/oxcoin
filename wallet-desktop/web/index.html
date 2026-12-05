@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OXCoin Desktop Wallet</title>
+  <style>
+    :root {
+      --bg: #090b10; --sidebar: #10131a; --card: #161a23; --border: #232836;
+      --text: #f1f5f9; --muted: #8b95a7; --accent: #f59e0b; --ok: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    aside {
+      width: 220px; background: var(--sidebar); border-right: 1px solid var(--border);
+      padding: 20px 14px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .brand { font-size: 16px; font-weight: 700; padding: 0 8px 14px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+    .brand span { color: var(--accent); }
+    .nav { padding: 9px 12px; border-radius: 8px; font-size: 13px; color: var(--muted); font-weight: 600; cursor: pointer; }
+    .nav.active { background: rgba(245,158,11,0.14); color: var(--accent); }
+    .main-wrap { flex: 1; display: flex; flex-direction: column; }
+    .hero {
+      padding: 24px 28px;
+      background: linear-gradient(135deg, #171522 0%, #111520 55%, #1c1610 100%);
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .bal-big { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; }
+    main { padding: 24px 28px; display: grid; gap: 18px; max-width: 1020px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    input, select, button {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 9px 12px; font-size: 13px;
+    }
+    button.primary { background: var(--accent); color: #090a0d; border-color: var(--accent); font-weight: 700; cursor: pointer; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    pre { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow: auto; font-size: 12px; margin: 12px 0 0; }
+    @media (max-width: 760px) { body { flex-direction: column; } aside { width: 100%; flex-direction: row; } }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="brand">OX<span>Wallet</span></div>
+    <div class="nav active">Overview</div>
+    <div class="nav" style="cursor:default;opacity:0.75;">Loopback Hardened</div>
+    <div class="nav" style="cursor:default;opacity:0.75;">Non-Custodial</div>
+  </aside>
+  <div class="main-wrap">
+    <div class="hero">
+      <div>
+        <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;">OXCoin Local Wallet · Session Protected</div>
+        <div class="bal-big mono" id="heroBal">— OXC</div>
+        <div class="mono" style="font-size:12px;color:var(--muted);margin-top:4px;" id="heroAddr">Derive or inspect an address below</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span style="padding:4px 10px;border-radius:999px;background:rgba(34,197,94,0.12);color:var(--ok);font-size:12px;font-weight:600;">127.0.0.1 ONLY</span>
+      </div>
+    </div>
+    <main>
+      <section class="card">
+        <div style="font-size:13px;font-weight:700;">Derive Native SegWit BIP84 Address (oxc1 / toxc1 / roxc1)</div>
+        <div class="row">
+          <select id="net">
+            <option value="regtest">regtest (roxc1)</option>
+            <option value="testnet">testnet (toxc1)</option>
+            <option value="mainnet">mainnet (oxc1)</option>
+          </select>
+          <input id="idx" type="number" value="0" min="0" style="width:90px;" />
+          <button class="primary" onclick="derive()">Derive Address</button>
+        </div>
+        <pre id="deriveOut" class="mono">Click "Derive Address" to generate a non-custodial BIP84 address and watch-only descriptor.</pre>
+      </section>
+
+      <section class="card">
+        <div style="font-size:13px;font-weight:700;">Live Balance &amp; Transaction History (via Public API)</div>
+        <div class="row">
+          <input id="apiBase" class="mono" value="http://127.0.0.1:19410" style="width:210px;" />
+          <input id="inspectAddr" class="mono" placeholder="oxc1... / roxc1..." style="flex:1;min-width:220px;" />
+          <button class="primary" onclick="inspectBalance()">Check Balance</button>
+        </div>
+        <pre id="balOut" class="mono">Enter an address above or derive one to inspect live UTXOs and txids.</pre>
+      </section>
+    </main>
+  </div>
+  <script>
+    async function derive() {
+      const net = document.getElementById("net").value;
+      const idx = parseInt(document.getElementById("idx").value || "0", 10);
+      const sessionToken = document.querySelector('meta[name="oxc-session"]')?.content || "";
+      const res = await fetch("/api/v1/wallet/derive", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-OXC-Session": sessionToken
+        },
+        body: JSON.stringify({ network: net, index: idx })
+      });
+      const data = await res.json();
+      document.getElementById("deriveOut").textContent = JSON.stringify(data, null, 2);
+      if (data.address) {
+        document.getElementById("heroAddr").textContent = data.address;
+        document.getElementById("inspectAddr").value = data.address;
+      }
+    }
+    async function inspectBalance() {
+      const base = document.getElementById("apiBase").value.replace(/\/+$/, "");
+      const addr = document.getElementById("inspectAddr").value.trim();
+      if (!addr) return;
+      try {
+        const r = await fetch(base + "/api/v1/address/" + encodeURIComponent(addr));
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.error || ("HTTP " + r.status));
+        const oxc = (d.balance_sat / 1e8).toFixed(8);
+        document.getElementById("heroBal").textContent = oxc + " OXC";
+        document.getElementById("heroAddr").textContent = addr;
+        document.getElementById("balOut").textContent = JSON.stringify({ ...d, balance_oxc: oxc }, null, 2);
+      } catch (e) {
+        document.getElementById("balOut").textContent = "Error: " + e.message;
+      }
+    }
+  </script>
+</body>
+</html>

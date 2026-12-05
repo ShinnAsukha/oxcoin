@@ -1,0 +1,39 @@
+{
+  "release": "oxcoin-phase1-regtest",
+  "version": "v32.1-oxc1",
+  "created_at_utc": "2026-12-04T22:16:30Z",
+  "status": "REGTEST_ONLY_NOT_MAINNET",
+  "upstream": {
+    "repository": "https://github.com/bitcoin/bitcoin.git",
+    "tag": "v32.1",
+    "commit_sha1": "f0de87f040621468b956f01f526a43a010310501"
+  },
+  "docker_image": {
+    "name": "oxcoin/core:v32.1-oxc1",
+    "id": "sha256:ffd3c07beea45d8fbe6e4034d5dd0ede01aeedc6e77ef09c23614aafc9190652"
+  },
+  "genesis": {
+    "regtest": "5fc2814319449273a4f39c8101f72704b879d8ae87551369e9ad6ff3115ec070",
+    "testnet_pre": "0000005fea83a0ada46db01351e2178ce523cdc5a1b0ed6773ec051a76a5e408",
+    "mainnet_pre": "00000204e7100e35a3e8c80471c808e1fe1c9b40588459b95d6ba2ea938167bc"
+  },
+  "verification": {
+    "unified_test_center_run_id": "utc-20261204T221612Z-95a18aba",
+    "summary": {
+      "PASS": 6,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "NOT_TESTED": 0
+    }
+  },
+  "sha256_checksums": {
+    "releases/0001-oxcoin-v32.1-network-identity.patch": "bfcfc2c0816a59688da8d4194cd9cc14b130d7142efb696b9f25ed30ca057556",
+    "security/UPSTREAM_PIN.json": "5e66415e0dc949ae7ebdf6d7d577faead75c02e84fedfdf3f2c339cb01c2ed9c",
+    "infrastructure/docker/Dockerfile.core": "7050aa688dd20523705bdb7b7d02c2187842c484204627699051c1cae7f14ac",
+    "infrastructure/docker/docker-compose.regtest.yml": "d104bec5341035cca23b3a2b38bc8a0f6b077d0aea67c67071fbe212859ee00b",
+    "scripts/mine_genesis.go": "904b44ff304f3d13b1cfc1f7c9fc04a5765e36e1963cd97dae241a3a8aee6ad9",
+    "tests/test_tokenomics_invariants.py": "bca4ef2d27cf304bdbc3f27ea0f3f86718efdc5ae26e9670672eba1f1c7ce6ab",
+    "tests/unified_test_center.py": "dda0505712262e9f8f7cb061d169413d3879ce48dc251914d760f710cb5a4f"
+  }
+}
+

@@ -1,0 +1,21 @@
+{
+  "release": "oxcoin-phase6-daa-auxpow-web",
+  "version": "v0.6.0-regtest",
+  "created_at_utc": "2026-12-04T23:01:37Z",
+  "status": "REGTEST_ONLY_NOT_MAINNET",
+  "verification": {
+    "auxpow_go_tests": "PASS",
+    "phase6_verification": "PASS"
+  },
+  "sha256_checksums": {
+    "scripts/daa_sim.py": "cf66bd4f4adb1de55b0089df00209fda0306817fe0e4e8f4dea657fd41a1d498",
+    "documentation/DAA_ANALYSIS.md": "93879dd9f952730c4154e4833bd6b82c04c7c29065153e702eeace5d079753d3",
+    "merged-mining/go.mod": "a0fe80f146753dbecfabfa7cf932e5dd964e2deee354898607def450b794c0ad",
+    "merged-mining/README.md": "1f34cb6cec9dd7dbf405b071f2db8a9060a60d75810bb14b7c85a8c21730526f",
+    "merged-mining/pkg/auxpow/auxpow.go": "931ab2cf34104db1e273376ea8b76475f1ff053c876f5bb47a115c5901d5884b",
+    "merged-mining/pkg/auxpow/auxpow_test.go": "ddce44ab69de2cf19c664008c18c281147d142618a918bad45d2a0e632a44547",
+    "public-website/index.html": "6ec26da56c89776b692be42d71234269166db12b1a21199e9defb5994b94f6fb",
+    "customer-dashboard/index.html": "d58fcf2874163428b46a1fc2fec312bc3e7a26e3aea4d453d6f2c613bbf240c9",
+    "tests/test_phase6_daa_auxpow_web.py": "1ecba77a2ebb5bcd79f2bf0a7a0de700971547de12f1b1927ee77ad8a7bef766"
+  }
+}

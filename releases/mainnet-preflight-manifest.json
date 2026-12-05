@@ -1,0 +1,18 @@
+{
+  "release": "oxcoin-mainnet-preflight",
+  "version": "v1.0.0-rc1",
+  "created_at_utc": "2026-12-04T23:28:32Z",
+  "status": "TECHNICAL_PREFLIGHT_PASS_PENDING_EXTERNAL_AUDIT",
+  "verification": {
+    "mainnet_preflight": "PASS",
+    "all_5_master_suites": "PASS"
+  },
+  "sha256_checksums": {
+    "scripts/verify_genesis_params.py": "a78d125245af0b0658b6100adf3f74152ee0fccad1c7af00007372848ae8d570",
+    "releases/genesis-parameters.json": "9053865352126e84da5646e706ec2df8838fb118e58ca56eff7398e575f11e1c",
+    "infrastructure/docker/docker-compose.mainnet.yml": "49db74a1158123632706210f61785676793eb8888e213235b88d144d73f6e45c",
+    "scripts/gen_mtls.go": "cc020f96cee1e1d686d066d7e9db3eda1500b4d0f7e2a6fdf08142109a7acf38",
+    "documentation/MAINNET_LAUNCH_RUNBOOK.md": "6e6361ae237f020587edb10ef267d9bb413dfff4364db1c22ef0e0c81b114d00",
+    "tests/test_mainnet_preflight.py": "7e1767a0a78c9018537d8cf139edf48ee6f6c239776e826bb65c159347ca48b3"
+  }
+}

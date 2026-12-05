@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OXCoin Super Admin &amp; Launch Control Center</title>
+  <style>
+    :root { --bg:#090a0d; --card:#111318; --border:#222631; --text:#f1f5f9; --muted:#8b95a7; --accent:#f59e0b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); }
+    .mono { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+    header { padding:16px 24px; border-bottom:1px solid var(--border); background:var(--card); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    header h1 { margin:0; font-size:16px; color:var(--accent); }
+    main { max-width:1150px; margin:24px auto; padding:0 16px; display:grid; gap:18px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px; }
+    input, button { background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:7px; padding:8px 12px; font-size:13px; }
+    button.primary { background:var(--accent); color:#090a0d; border-color:var(--accent); font-weight:700; cursor:pointer; }
+    pre { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:12px; overflow:auto; font-size:12px; margin:0; max-height:320px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>OXCoin Operations &amp; Launch Control Center (Non-Consensus)</h1>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <input id="adminBase" class="mono" value="http://127.0.0.1:19430" />
+      <input id="token" type="password" placeholder="Admin Bearer Token" />
+      <button class="primary" onclick="loadAdmin()">Load Control Center</button>
+    </div>
+  </header>
+  <main>
+    <section class="card">
+      <h2 style="margin-top:0;font-size:14px;">Launch Control Center Readiness</h2>
+      <pre id="launchOut" class="mono">Enter Admin Bearer Token and click Load Control Center.</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin-top:0;font-size:14px;">Exchange &amp; Aggregator Listing Application Center</h2>
+      <pre id="exOut" class="mono">—</pre>
+    </section>
+    <section class="card">
+      <h2 style="margin-top:0;font-size:14px;">Cluster Overview &amp; Protocol Invariants</h2>
+      <pre id="overviewOut" class="mono">—</pre>
+    </section>
+  </main>
+  <script>
+    async function loadAdmin() {
+      const base = document.getElementById("adminBase").value.replace(/\/+$/, "");
+      const token = document.getElementById("token").value.trim();
+      const headers = token ? { "Authorization": "Bearer " + token } : {};
+      try {
+        const [lr, ex, ov, inv] = await Promise.all([
+          fetch(base + "/admin/v1/launch-readiness", { headers }).then(r => r.json()),
+          fetch(base + "/admin/v1/exchanges", { headers }).then(r => r.json()),
+          fetch(base + "/admin/v1/overview", { headers }).then(r => r.json()),
+          fetch(base + "/admin/v1/invariants", { headers }).then(r => r.json())
+        ]);
+        document.getElementById("launchOut").textContent = JSON.stringify(lr, null, 2);
+        document.getElementById("exOut").textContent = JSON.stringify(ex, null, 2);
+        document.getElementById("overviewOut").textContent = JSON.stringify({ overview: ov, invariants: inv }, null, 2);
+      } catch (err) {
+        document.getElementById("launchOut").textContent = "Error: " + err.message;
+      }
+    }
+  </script>
+</body>
+</html>

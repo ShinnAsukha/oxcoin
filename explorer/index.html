@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OXCoin Explorer — Layer 1 Blockchain Analytics</title>
+  <style>
+    :root {
+      --bg: #090a0d; --surface: #111318; --surface-2: #171a21; --border: #222631;
+      --text: #f1f5f9; --muted: #8b95a7; --accent: #f59e0b; --accent-soft: rgba(245,158,11,0.14);
+      --ok: #22c55e; --err: #ef4444;
+    }
+    [data-theme="light"] {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #e2e8f0;
+      --text: #0f172a; --muted: #64748b; --accent: #d97706; --accent-soft: rgba(217,119,6,0.12);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    header {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; letter-spacing: -0.02em; }
+    .search-wrap { flex: 1; max-width: 520px; display: flex; gap: 8px; }
+    .search-wrap input {
+      width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      padding: 9px 14px; border-radius: 8px; font-size: 13px; outline: none;
+    }
+    .search-wrap input:focus { border-color: var(--accent); }
+    .controls { display: flex; align-items: center; gap: 8px; }
+    button {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    button.primary { background: var(--accent); color: #090a0d; border-color: var(--accent); }
+    .subnav {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 8px 24px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); flex-wrap: wrap; gap: 10px;
+    }
+    .pill { padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 11px; }
+    main { max-width: 1280px; margin: 24px auto; padding: 0 20px; display: grid; gap: 20px; }
+    .top-grid { display: grid; grid-template-columns: 1.1fr 1.3fr 1fr; gap: 16px; }
+    @media (max-width: 960px) { .top-grid, .split-grid { grid-template-columns: 1fr !important; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .card-title { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; display: flex; justify-content: space-between; }
+    .big-num { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+    .sub-num { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .list-row {
+      display: flex; justify-content: space-between; align-items: center; padding: 11px 0;
+      border-bottom: 1px solid var(--border); font-size: 13px; gap: 12px;
+    }
+    .list-row:last-child { border-bottom: none; }
+    .icon-box {
+      width: 34px; height: 34px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border);
+      display: grid; place-items: center; color: var(--accent); font-weight: 700; font-size: 12px; flex-shrink: 0;
+    }
+    .amt-box {
+      padding: 4px 10px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 12px; white-space: nowrap;
+    }
+    .bars { display: flex; align-items: flex-end; gap: 4px; height: 96px; padding-top: 12px; }
+    .bar { flex: 1; background: var(--accent); border-radius: 3px 3px 0 0; min-height: 6px; opacity: 0.88; transition: opacity 0.15s; }
+    .bar:hover { opacity: 1; }
+    pre {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 14px; overflow-x: auto; font-size: 12px; margin: 0; max-height: 360px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+        <rect width="28" height="28" rx="7" fill="#f59e0b" fill-opacity="0.16"/>
+        <circle cx="14" cy="14" r="7" stroke="#f59e0b" stroke-width="2.4"/>
+        <path d="M14 4V8M14 20V24M4 14H8M20 14H24" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>OXCoin Explorer</span>
+    </div>
+    <div class="search-wrap">
+      <input id="qInput" class="mono" placeholder="Search Block Height, Hash, TxID, or oxc1/roxc1 Address..." onkeydown="if(event.key==='Enter')smartSearch()" />
+      <button class="primary" onclick="smartSearch()" id="searchBtn">Search</button>
+    </div>
+    <div class="controls">
+      <input id="apiBase" class="mono" value="http://127.0.0.1:19410" style="width:185px; background:var(--bg); border:1px solid var(--border); color:var(--text); padding:7px 10px; border-radius:8px; font-size:12px;" />
+      <button onclick="toggleLang()" id="langBtn">TR / EN</button>
+      <button onclick="toggleTheme()" id="themeBtn">Theme</button>
+    </div>
+  </header>
+
+  <div class="subnav">
+    <div>
+      <span id="connBadge" class="pill">CONNECTING...</span>
+      <span style="margin-left:10px;" id="netNote">Consensus: Double SHA-256 · Block Target: 600s · Premine: 0 OXC</span>
+    </div>
+    <div class="mono" id="tipHashBar">Best Hash: —</div>
+  </div>
+
+  <main>
+    <section class="top-grid">
+      <div class="card">
+        <div class="card-title"><span id="lblSupply">Protocol Supply Model</span><span class="pill" id="netName">—</span></div>
+        <div class="big-num mono">50 OXC <span style="font-size:14px;color:var(--muted);font-weight:500;">/ block</span></div>
+        <div class="sub-num" id="subSupply">Halving: 210,000 blocks · Max ~21M OXC · No Market Price (Unlisted)</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span id="lblChart">Recent Block Tx Activity</span><span class="mono" id="mempoolBadge">Mempool: —</span></div>
+        <div class="bars" id="txBars"></div>
+      </div>
+
+      <div class="card" style="display:grid; gap:12px;">
+        <div>
+          <div class="card-title" style="margin-bottom:4px;"><span id="lblBlocks">Tip Height / Indexed</span></div>
+          <div class="big-num mono" id="tipHeight">—</div>
+        </div>
+        <div style="border-top:1px solid var(--border); padding-top:10px; display:flex; justify-content:space-between;">
+          <div><div class="card-title" style="margin-bottom:2px;">Txs</div><div class="mono" style="font-weight:700;" id="txCount">—</div></div>
+          <div><div class="card-title" style="margin-bottom:2px;">UTXOs</div><div class="mono" style="font-weight:700;" id="utxoCount">—</div></div>
+          <div><div class="card-title" style="margin-bottom:2px;">Reorgs</div><div class="mono" style="font-weight:700;" id="reorgCount">—</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="split-grid">
+      <div class="card">
+        <div class="card-title"><span id="lblLatestBlocks">Latest Blocks</span><button onclick="refreshAll()" style="padding:3px 8px;">Refresh</button></div>
+        <div id="latestBlocksList">Loading...</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span id="lblInspector">Inspector Result</span><span class="mono" id="queryTypeBadge">READY</span></div>
+        <pre id="resultBox" class="mono">Enter a block height (e.g. 0), block hash, txid, or oxc1/roxc1 address above.</pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const savedTheme = localStorage.getItem("oxc_theme") || "dark";
+    let lang = localStorage.getItem("oxc_lang") || "en";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("oxc_theme", next);
+    }
+    function toggleLang() {
+      lang = lang === "en" ? "tr" : "en";
+      localStorage.setItem("oxc_lang", lang);
+      applyLang();
+    }
+    function applyLang() {
+      const tr = lang === "tr";
+      document.getElementById("searchBtn").textContent = tr ? "Ara" : "Search";
+      document.getElementById("lblSupply").textContent = tr ? "Protokol Arz Modeli" : "Protocol Supply Model";
+      document.getElementById("lblChart").textContent = tr ? "Son Blok İşlem Aktivitesi" : "Recent Block Tx Activity";
+      document.getElementById("lblBlocks").textContent = tr ? "Blok Yüksekliği / İndeks" : "Tip Height / Indexed";
+      document.getElementById("lblLatestBlocks").textContent = tr ? "Son Bloklar" : "Latest Blocks";
+      document.getElementById("lblInspector").textContent = tr ? "Sorgu Sonucu" : "Inspector Result";
+    }
+    function api() { return document.getElementById("apiBase").value.replace(/\/+$/, ""); }
+    async function fetchJSON(path) {
+      const r = await fetch(api() + path);
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || ("HTTP " + r.status));
+      return d;
+    }
+    async function inspectPath(path, label) {
+      document.getElementById("queryTypeBadge").textContent = label;
+      const box = document.getElementById("resultBox");
+      box.textContent = "Loading...";
+      try {
+        const d = await fetchJSON(path);
+        if (typeof d.balance_sat === "number") d.balance_oxc = (d.balance_sat / 1e8).toFixed(8);
+        box.textContent = JSON.stringify(d, null, 2);
+      } catch (e) {
+        box.textContent = "Error: " + e.message;
+      }
+    }
+    function smartSearch() {
+      const q = document.getElementById("qInput").value.trim();
+      if (!q) return;
+      if (/^\d+$/.test(q)) return inspectPath("/api/v1/blocks/" + q, "BLOCK HEIGHT");
+      if (/^(oxc|toxc|roxc|bc|tb|bcrt)1[a-z0-9]+$/i.test(q)) return inspectPath("/api/v1/address/" + encodeURIComponent(q), "ADDRESS");
+      if (/^[0-9a-fA-F]{64}$/.test(q)) {
+        document.getElementById("queryTypeBadge").textContent = "HASH / TXID";
+        fetchJSON("/api/v1/tx/" + q).then(d => {
+          document.getElementById("resultBox").textContent = JSON.stringify(d, null, 2);
+        }).catch(() => inspectPath("/api/v1/blocks/" + q, "BLOCK HASH"));
+        return;
+      }
+      inspectPath("/api/v1/address/" + encodeURIComponent(q), "QUERY");
+    }
+    async function refreshAll() {
+      const badge = document.getElementById("connBadge");
+      try {
+        const [info, rec, mem] = await Promise.all([
+          fetchJSON("/api/v1/chain/info"),
+          fetchJSON("/api/v1/blocks?limit=16"),
+          fetchJSON("/api/v1/mempool")
+        ]);
+        badge.textContent = "ONLINE · " + String(info.network || "").toUpperCase();
+        document.getElementById("netName").textContent = info.network;
+        document.getElementById("tipHeight").textContent = info.tip_height;
+        document.getElementById("txCount").textContent = info.tx_count;
+        document.getElementById("utxoCount").textContent = info.utxo_count;
+        document.getElementById("reorgCount").textContent = info.reorg_count;
+        document.getElementById("tipHashBar").textContent = "Best Hash: " + (info.tip_hash || "—");
+        document.getElementById("mempoolBadge").textContent = "Mempool: " + mem.count + " tx";
+
+        const blocks = rec.blocks || [];
+        const maxTx = Math.max(1, ...blocks.map(b => (b.txids || []).length));
+        document.getElementById("txBars").innerHTML = blocks.slice().reverse().map(b => {
+          const n = (b.txids || []).length;
+          const h = Math.max(8, Math.round((n / maxTx) * 88));
+          return `<div class="bar" style="height:${h}px" title="#${b.height}: ${n} tx(s)"></div>`;
+        }).join("");
+
+        document.getElementById("latestBlocksList").innerHTML = blocks.slice(0, 7).map(b => `
+          <div class="list-row">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="icon-box">Bk</div>
+              <div>
+                <div><a href="#" onclick="inspectPath('/api/v1/blocks/${b.height}','BLOCK');return false;" style="color:var(--accent);text-decoration:none;font-weight:700;" class="mono">#${b.height}</a></div>
+                <div class="mono" style="font-size:11px;color:var(--muted);">${b.hash.slice(0,22)}...</div>
+              </div>
+            </div>
+            <div class="amt-box mono">${(b.txids || []).length} tx(s)</div>
+          </div>
+        `).join("") || '<div class="sub-num">No blocks indexed yet.</div>';
+      } catch (e) {
+        badge.textContent = "OFFLINE";
+      }
+    }
+    applyLang();
+    refreshAll();
+    setInterval(refreshAll, 5000);
+  </script>
+</body>
+</html>

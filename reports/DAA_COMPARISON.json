@@ -1,0 +1,55 @@
+{
+  "reference_vectors": "PASS",
+  "scenarios": [
+    {
+      "scenario": "stable_1x",
+      "blocks": 500,
+      "total_days": 3.51,
+      "avg_interval_s": 606.0,
+      "median_interval_s": 406.5,
+      "p95_interval_s": 1856,
+      "p99_interval_s": 3230,
+      "final_rel_difficulty": 0.986
+    },
+    {
+      "scenario": "spike_10x_then_90pct_drop",
+      "blocks": 600,
+      "total_days": 3.46,
+      "avg_interval_s": 498.4,
+      "median_interval_s": 167.0,
+      "p95_interval_s": 2113,
+      "p99_interval_s": 3347,
+      "final_rel_difficulty": 1.2857
+    },
+    {
+      "scenario": "spike_100x_then_99pct_drop",
+      "blocks": 600,
+      "total_days": 3.78,
+      "avg_interval_s": 544.9,
+      "median_interval_s": 228.0,
+      "p95_interval_s": 2133,
+      "p99_interval_s": 3649,
+      "final_rel_difficulty": 1.1482
+    },
+    {
+      "scenario": "sudden_50pct_drop",
+      "blocks": 500,
+      "total_days": 4.71,
+      "avg_interval_s": 814.5,
+      "median_interval_s": 515.5,
+      "p95_interval_s": 2587,
+      "p99_interval_s": 4397,
+      "final_rel_difficulty": 0.6491
+    },
+    {
+      "scenario": "intermittent_miners",
+      "blocks": 400,
+      "total_days": 4.35,
+      "avg_interval_s": 939.9,
+      "median_interval_s": 428.0,
+      "p95_interval_s": 3674,
+      "p99_interval_s": 7490,
+      "final_rel_difficulty": 0.5792
+    }
+  ]
+}

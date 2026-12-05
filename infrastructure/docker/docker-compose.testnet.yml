@@ -1,0 +1,61 @@
+services:
+  oxc-testnet-node-1:
+    image: oxcoin/core:v32.1-oxc1
+    container_name: oxc-testnet-node-1
+    command:
+      - -testnet=1
+      - -server=1
+      - -listen=1
+      - -txindex=1
+      - -rpcuser=${OXC_RPC_USER:-oxctestnet}
+      - -rpcpassword=${OXC_RPC_PASS:-change_me_before_testnet_start}
+      - -rpcbind=0.0.0.0
+      - -rpcallowip=172.16.0.0/12
+      - -port=29333
+      - -rpcport=29332
+      - -printtoconsole=1
+    ports:
+      - "127.0.0.1:29332:29332"
+      - "29333:29333"
+    volumes:
+      - oxc-testnet-node-1-data:/home/oxcoin/.oxcoin
+    networks:
+      - oxc-testnet-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  oxc-testnet-node-2:
+    image: oxcoin/core:v32.1-oxc1
+    container_name: oxc-testnet-node-2
+    depends_on:
+      - oxc-testnet-node-1
+    command:
+      - -testnet=1
+      - -server=1
+      - -listen=1
+      - -txindex=1
+      - -rpcuser=${OXC_RPC_USER:-oxctestnet}
+      - -rpcpassword=${OXC_RPC_PASS:-change_me_before_testnet_start}
+      - -rpcbind=0.0.0.0
+      - -rpcallowip=172.16.0.0/12
+      - -port=29333
+      - -rpcport=29332
+      - -addnode=oxc-testnet-node-1:29333
+      - -printtoconsole=1
+    ports:
+      - "127.0.0.1:29342:29332"
+    volumes:
+      - oxc-testnet-node-2-data:/home/oxcoin/.oxcoin
+    networks:
+      - oxc-testnet-net
+
+volumes:
+  oxc-testnet-node-1-data:
+  oxc-testnet-node-2-data:
+
+networks:
+  oxc-testnet-net:
+    driver: bridge

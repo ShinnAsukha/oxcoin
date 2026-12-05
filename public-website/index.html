@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OXCoin (OXC) — Independent Proof-of-Work Layer 1 Blockchain</title>
+  <style>
+    :root { --bg:#090a0d; --card:#111318; --border:#222631; --text:#f1f5f9; --muted:#8b95a7; --accent:#f59e0b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .mono { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+    header { padding:16px 24px; border-bottom:1px solid var(--border); background:var(--card); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    nav { display:flex; gap:14px; font-size:13px; color:var(--muted); flex-wrap:wrap; }
+    nav a { color:var(--muted); text-decoration:none; }
+    nav a:hover { color:var(--accent); }
+    main { max-width:1120px; margin:28px auto; padding:0 16px; display:grid; gap:20px; }
+    .hero { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:26px; }
+    .pill { display:inline-block; padding:4px 10px; border-radius:999px; background:rgba(245,158,11,0.14); color:var(--accent); font-size:11px; font-weight:700; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px; }
+    .label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; }
+    .val { font-size:20px; font-weight:700; margin-top:4px; }
+    footer { max-width:1120px; margin:24px auto 40px; padding:0 16px; font-size:12px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;">
+      <span style="color:var(--accent);">OXCoin</span> (OXC) · OX Systems
+    </div>
+    <nav>
+      <a href="#tokenomics">Tokenomics</a>
+      <a href="#transparency">Transparency</a>
+      <a href="#mining">Mining</a>
+      <a href="#downloads">Downloads</a>
+      <a href="#risks">Risk Disclosures</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="pill">PRE-MAINNET · REGTEST VERIFIED · AUDIT PENDING</span>
+      <h1 style="margin:12px 0 8px;">Independent Double SHA-256 Proof-of-Work Layer 1</h1>
+      <p style="color:var(--muted);margin:0;">
+        Built on a minimal, auditable patch over Bitcoin Core v32.1 with independent network identity
+        (<code>oxc</code> / <code>toxc</code> / <code>roxc</code>), 0 premine, 0 developer tax, and 0 administrative minting.
+      </p>
+    </section>
+
+    <section class="grid" id="tokenomics">
+      <div class="card"><div class="label">Network Status</div><div class="val mono">Pre-Mainnet</div></div>
+      <div class="card"><div class="label">Mainnet</div><div class="val mono">Not Launched</div></div>
+      <div class="card"><div class="label">Market Price</div><div class="val mono" id="mktPrice">Not Available</div></div>
+      <div class="card"><div class="label">Exchange Listings</div><div class="val mono">Not Listed</div></div>
+      <div class="card"><div class="label">Initial Block Reward</div><div class="val mono">50 OXC</div></div>
+      <div class="card"><div class="label">Halving Interval</div><div class="val mono">210,000 Blocks</div></div>
+      <div class="card"><div class="label">Premine / Dev Tax</div><div class="val mono">0 OXC</div></div>
+      <div class="card"><div class="label">Live Regtest Tip</div><div class="val mono" id="liveTip">Offline</div></div>
+    </section>
+
+    <section class="card" id="transparency">
+      <h2 style="margin-top:0;font-size:15px;">Transparency Center</h2>
+      <p class="mono" style="font-size:12px;color:var(--muted);margin:0;">
+        Security Audit: AUDIT_PENDING · Upstream Pin: f0de87f040621468b956f01f526a43a010310501 (Bitcoin Core v32.1) ·
+        Mainnet Genesis: 00000204e7100e35a3e8c80471c808e1fe1c9b40588459b95d6ba2ea938167bc
+      </p>
+    </section>
+
+    <section class="grid" id="mining">
+      <div class="card"><h3 style="margin-top:0;font-size:14px;">Native Mining</h3><p style="font-size:13px;color:var(--muted);margin:0;">Double SHA-256 Stratum V1 gateway &amp; PPLNS pool accounting with 100-block coinbase maturity.</p></div>
+      <div class="card" id="downloads"><h3 style="margin-top:0;font-size:14px;">Release Verification</h3><p style="font-size:13px;color:var(--muted);margin:0;">All releases require SHA-256 checksum verification (`reports/RELEASE_MANIFEST.json`).</p></div>
+    </section>
+  </main>
+
+  <footer id="risks">
+    <strong>Risk Disclosure:</strong> OXCoin is experimental pre-mainnet software. Regtest and testnet coins carry zero monetary value. No guaranteed price, return, or exchange listing is implied.
+  </footer>
+
+  <script>
+    fetch("http://127.0.0.1:19410/api/v1/network/status")
+      .then(r => r.json())
+      .then(d => { document.getElementById("liveTip").textContent = `${d.network} #${d.block_height}`; })
+      .catch(() => {});
+  </script>
+</body>
+</html>

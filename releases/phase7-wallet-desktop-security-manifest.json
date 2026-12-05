@@ -1,0 +1,20 @@
+{
+  "release": "oxcoin-phase7-wallet-desktop-security",
+  "version": "v0.7.0-regtest",
+  "created_at_utc": "2026-12-04T23:03:41Z",
+  "status": "REGTEST_ONLY_NOT_MAINNET",
+  "verification": {
+    "wallet_desktop_go_tests": "PASS",
+    "security_audit": "PASS"
+  },
+  "sha256_checksums": {
+    "wallet-desktop/go.mod": "128309114358b56a94142dea5af719f80753b2910a13dca95d5d3ef067ddb1b8",
+    "wallet-desktop/assets.go": "9a3aa59624a92d374f00d17eeba596944057085d6a7d570e69b91bdab33eeb41",
+    "wallet-desktop/web/index.html": "386eb34c04783c9276ed63728ca085ce435e62dd3f2c0e99342e94f9a685528a",
+    "wallet-desktop/internal/app/app.go": "f52e4a819f07e17b9a6ad31893ee7dac4aee97e171c7874423f2667271287ac2",
+    "wallet-desktop/internal/app/app_test.go": "27b0c7e44e9feb002e4019fefe3382e9c8911eb419829d37bcb27503923605c3",
+    "wallet-desktop/cmd/wallet-desktop/main.go": "54f65b6631cbc4bdd8c034a0f7591aa3e89a3e57d7a613a8c37a70e1f217a97e",
+    "scripts/security_audit.py": "27b01b61bbbb3ccfe200135180d72c82dbaac822d82152b706db97a9b533edb2",
+    "tests/test_phase7_wallet_desktop_security.py": "bc97f6d878b3a0f06cb4c8521a4baff9b16891e880a2a9b4bafbd6defafd6db0"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "release": "oxcoin-phase10-mainnet-readiness",
+  "version": "v0.10.0-regtest",
+  "created_at_utc": "2026-12-04T23:10:04Z",
+  "status": "REGTEST_ONLY_NOT_MAINNET",
+  "verification": {
+    "all_5_master_suites": "PASS",
+    "technical_gates": "PASS",
+    "external_gates": "PENDING_EXTERNAL_GATE"
+  },
+  "sha256_checksums": {
+    "documentation/MAINNET_READINESS.md": "927150b522e1eaac0b2bed004fa59d2b4805cf89d862cc720d2a2a8258661c2b",
+    "scripts/mainnet_readiness_check.py": "aa32ac2726a3a8e676560e69203471d2a46766a3d511623fe66e96b1e6d4e338",
+    "tests/run_all_phases.py": "33730b5b7c479dd83541a3113ddab250db302162cc33926db2a89c9f5da69e16"
+  }
+}

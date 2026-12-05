@@ -1,0 +1,14 @@
+{
+  "release": "oxcoin-phase11-psbt",
+  "version": "v0.11.0-regtest",
+  "created_at_utc": "2026-12-04T23:12:05Z",
+  "status": "REGTEST_ONLY_NOT_MAINNET",
+  "verification": {
+    "wallet_core_psbt_go_tests": "PASS"
+  },
+  "sha256_checksums": {
+    "wallet-core/pkg/psbt/psbt.go": "eac295064aac6f566c0c93c56f5d311387c416fa4141aa290af8683ac2d2a177",
+    "wallet-core/pkg/psbt/psbt_test.go": "187a4bc77d7b8853c5e50bc00bcd17439f750aee7525d7fd0e230947bb2b97cb",
+    "infrastructure/docker/docker-compose.services.yml": "8cf483e3d53a5c923d28c8ff047fae153598a9b0da7f46529740ec0bb705227a"
+  }
+}

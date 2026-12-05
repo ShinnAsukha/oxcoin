@@ -1,0 +1,19 @@
+{
+  "release": "oxcoin-phase5-admin-dashboards",
+  "version": "v0.5.0-regtest",
+  "created_at_utc": "2026-12-04T22:58:45Z",
+  "status": "REGTEST_ONLY_NOT_MAINNET",
+  "verification": {
+    "admin_api_go_tests": "PASS",
+    "phase5_regtest_integration": "PASS"
+  },
+  "sha256_checksums": {
+    "admin-api/go.mod": "921286cd55c38a8b34e399583be0eb0c5c9c9754b3c30e53ae7d6c9dbf3d0443",
+    "admin-api/internal/server/server.go": "33848db67d4525320237574d0f2509daf13c926c81524524e7e2766a71bbdc45",
+    "admin-api/internal/server/server_test.go": "24991b040dcf5b28b586fbd7cd38f3bbfad6a978164df48bb2a6b95b580a3745",
+    "admin-api/cmd/admin-api/main.go": "d752694495d94c7d5197e02eac896d7ac10c443fef4565ec0d1e216ffa2f43e1",
+    "wallet-web/index.html": "3165b602dfbd4cd0110786a6ae9aec314e2e1d6b91ae1c1dfee700ec10ab3be4",
+    "mining-dashboard/index.html": "eeb751027266b159b9ae1ca8c77cd91c5534df9fb6ac1850e779d551b4fb4161",
+    "tests/test_phase5_admin_dashboards.py": "ad3c57efba5ae4568d05aa83ffefb7d7b47161e28bf4654e4186a1bb5a71e54f"
+  }
+}

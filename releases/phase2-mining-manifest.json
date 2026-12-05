@@ -1,0 +1,62 @@
+{
+  "release": "oxcoin-phase2-mining",
+  "version": "v0.2.0-regtest",
+  "created_at_utc": "2026-12-04T22:21:26Z",
+  "status": "REGTEST_ONLY_NOT_MAINNET",
+  "components": {
+    "mining_gateway": {
+      "path": "mining-gateway/",
+      "protocol": "Stratum V1 (cleartext; Stratum V2 roadmap documented in mining-gateway/README.md)",
+      "rpc_integration": [
+        "getblocktemplate (rules: [segwit])",
+        "submitblock",
+        "getblockchaininfo"
+      ],
+      "dev_cpu_miner": "mining-gateway/cmd/miner/main.go (regtest only, Double SHA-256)"
+    },
+    "mining_pool": {
+      "path": "mining-pool/",
+      "accounting_model": "PPLNS with integer satoshi math (zero float), idempotency, double-entry journal, 100-block coinbase maturity, reorg-safe Pending->Confirmed/Orphaned",
+      "security": "No payout private keys stored in mining API service"
+    }
+  },
+  "verification": {
+    "mining_gateway_go_tests": {
+      "PASS": 4,
+      "FAIL": 0
+    },
+    "mining_pool_go_tests": {
+      "PASS": 3,
+      "FAIL": 0
+    },
+    "phase2_regtest_integration": {
+      "PASS": 1,
+      "FAIL": 0
+    },
+    "unified_test_center_run_id": "utc-20261204T222117Z-4cdea5ee",
+    "unified_test_center_summary": {
+      "PASS": 6,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "NOT_TESTED": 0
+    }
+  },
+  "sha256_checksums": {
+    "mining-gateway/go.mod": "1ad021ee1d5da5a4d45f4f6b16d5ca915e20cdea6bb4ebd246e0d0c02e33d412",
+    "mining-gateway/README.md": "d61632fc0b89797aa78bb5c5b0c81161335c72fa1478f895c0715be735454ef3",
+    "mining-gateway/cmd/gateway/main.go": "0b8ffdefa66868e6f0c98f7c8f67edc48e681095130372497b51fff7c8c6065d",
+    "mining-gateway/cmd/miner/main.go": "88ab45016d4e3f53586cb48ff7a6d063f9fd020386df1bac545e381880581430",
+    "mining-gateway/internal/rpc/client.go": "5df58444d6f97656632dc94b8255c94e9478a60c685094f47a25bfd3013bb9fb",
+    "mining-gateway/internal/pow/pow.go": "e18ce2a7bae3f71caaceaa0122bee6e267290a1e49dd980cb5c8b2732d71e7b6",
+    "mining-gateway/internal/pow/pow_test.go": "53e9f05b79612e689d535e4a22ce7fd8ea39eebd110e1b6de4fd276ef897a838",
+    "mining-gateway/internal/stratum/server.go": "d3b05da0db0d7c12b22c25da9b007a8b86ab36cb268e21ede1e5de3ff30a3590",
+    "mining-gateway/internal/stratum/server_test.go": "c79f7a2efa200fa7b6bf9ec5c04a707ef5bd89c2ad456000a0929bbe0ff4fc45",
+    "mining-gateway/internal/miner/miner.go": "cf39f9897b63b861b159904c4f0ae0665a2b294aacf954b7a4101e101df48fb9",
+    "mining-pool/go.mod": "9303e7cec8b0afebfd7061e4a6a8a8f757ddaf44942a853fb2ef20ad2025e10d",
+    "mining-pool/cmd/pool/main.go": "153f2d68e4af1e003d1a6eb2f031c064948bd5485269095e48370974edb17ce3",
+    "mining-pool/internal/ledger/ledger.go": "b0472e21c9c8cfcbffc54eeb87441220f89fbc1a5e5c962b3d0648c2c8605e5e",
+    "mining-pool/internal/ledger/ledger_test.go": "bf9ddcf698f0e09d59cf53893457703639a9020df70323172fc32d29bb60b34d",
+    "mining-pool/internal/api/server.go": "7b2d224d5d417e537f37555f3a66a1f404227a3de4f432bb7359e0d81c2d6fc9",
+    "tests/test_phase2_mining.py": "b53128524f2851949ca62cb3cdf0c12b61e911c811a82dff2355351de6ccc3fb"
+  }
+}

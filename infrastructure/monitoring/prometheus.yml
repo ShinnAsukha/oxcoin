@@ -1,0 +1,15 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: "oxcoin-node-agent"
+    metrics_path: "/healthz"
+    static_configs:
+      - targets: ["127.0.0.1:19420"]
+
+  - job_name: "oxmining-local"
+    metrics_path: "/metrics"
+    static_configs:
+      - targets: ["127.0.0.1:18080"]
+

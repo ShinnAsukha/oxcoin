@@ -1,0 +1,56 @@
+{
+  "run_id": "utc-20261204T220922Z-0a670412",
+  "started_at_utc": "2026-12-04T22:09:22.429097+00:00",
+  "environment": "local-docker-regtest",
+  "blockchain_core_commit": "f0de87f040621468b956f01f526a43a010310501",
+  "summary": {
+    "PASS": 2,
+    "FAIL": 1,
+    "BLOCKED": 3,
+    "NOT_TESTED": 0
+  },
+  "results": [
+    {
+      "name": "Upstream Pin Verification",
+      "category": "security",
+      "status": "PASS",
+      "duration_ms": 0,
+      "detail": "Pinned to Bitcoin Core v32.1 (f0de87f04062)"
+    },
+    {
+      "name": "Tokenomics & Supply Invariants",
+      "category": "consensus",
+      "status": "PASS",
+      "duration_ms": 158,
+      "detail": "OK"
+    },
+    {
+      "name": "3-Node Regtest Genesis & RPC Health",
+      "category": "blockchain",
+      "status": "FAIL",
+      "duration_ms": 30068,
+      "detail": "Node on port 29443 did not become ready: Remote end closed connection without response"
+    },
+    {
+      "name": "P2P Peer Mesh Connectivity",
+      "category": "network",
+      "status": "BLOCKED",
+      "duration_ms": 0,
+      "detail": "Blocked because 3-node regtest cluster is not reachable"
+    },
+    {
+      "name": "Bech32 (roxc1), Mining, UTXO Transfer & 3-Node Sync",
+      "category": "blockchain",
+      "status": "BLOCKED",
+      "duration_ms": 0,
+      "detail": "Blocked because 3-node regtest cluster is not reachable"
+    },
+    {
+      "name": "Cross-Network Address Isolation",
+      "category": "security",
+      "status": "BLOCKED",
+      "duration_ms": 0,
+      "detail": "Blocked because 3-node regtest cluster is not reachable"
+    }
+  ]
+}

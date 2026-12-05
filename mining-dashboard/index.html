@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OXCoin Mining Pool Dashboard</title>
+  <style>
+    :root {
+      --bg: #0b0d11;
+      --sidebar: #11141a;
+      --card: #161a22;
+      --border: #232834;
+      --text: #f1f5f9;
+      --muted: #8b95a7;
+      --accent: #f59e0b;
+      --ok: #22c55e;
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --sidebar: #ffffff;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    aside {
+      width: 230px;
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      font-size: 16px;
+      font-weight: 700;
+      padding: 0 10px 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-item {
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .nav-item.active {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--accent);
+    }
+
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--sidebar);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    input,
+    button {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #090a0d;
+      border-color: var(--accent);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    main {
+      padding: 24px;
+      display: grid;
+      gap: 18px;
+      max-width: 1150px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .val {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    pre {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      overflow: auto;
+      font-size: 12px;
+      margin: 0;
+    }
+
+    @media (max-width: 780px) {
+      body {
+        flex-direction: column;
+      }
+
+      aside {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <aside>
+    <div class="brand">OX<span>Pool</span> PPLNS</div>
+    <div class="nav-item active" onclick="showTab('overview', this)">Overview</div>
+    <div class="nav-item" onclick="showTab('ledger', this)">PPLNS Ledger</div>
+    <div class="nav-item" onclick="showTab('connect', this)">Stratum Connect</div>
+  </aside>
+  <div class="content">
+    <header>
+      <div class="mono" style="font-size:13px;">OXCoin Double SHA-256 Pool · Integer Satoshi Accounting</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <input id="apiBase" class="mono" value="http://127.0.0.1:19410" />
+        <input id="poolBase" class="mono" value="http://127.0.0.1:19350" />
+        <button class="primary" onclick="refreshAll()">Refresh</button>
+      </div>
+    </header>
+    <main>
+      <section class="grid">
+        <div class="card">
+          <div class="label">Pool Status</div>
+          <div id="poolStatus" class="val mono">—</div>
+        </div>
+        <div class="card">
+          <div class="label">Recorded Shares</div>
+          <div id="poolShares" class="val mono">—</div>
+        </div>
+        <div class="card">
+          <div class="label">Chain Tip Height</div>
+          <div id="chainHeight" class="val mono">—</div>
+        </div>
+        <div class="card">
+          <div class="label">Coinbase Maturity</div>
+          <div class="val mono">100 Blocks</div>
+        </div>
+      </section>
+
+      <section class="card" id="tab-overview">
+        <div class="label" style="margin-bottom:8px;">Worker Lookup (roxc1 / oxc1)</div>
+        <div style="display:flex; gap:8px; margin-bottom:12px;">
+          <input id="workerInput" class="mono" placeholder="Worker ID (e.g. roxc1...rig1)" style="flex:1;" />
+          <button class="primary" onclick="lookupWorker()">Inspect Worker</button>
+        </div>
+        <pre id="workerOut" class="mono">Enter a worker identifier to inspect PPLNS immature/mature balance.</pre>
+      </section>
+
+      <section class="card" id="tab-ledger" style="display:none;">
+        <div class="label" style="margin-bottom:8px;">Live Pool Ledger Snapshot</div>
+        <pre id="ledgerOut" class="mono">Loading...</pre>
+      </section>
+
+      <section class="card" id="tab-connect" style="display:none;">
+        <div class="label" style="margin-bottom:8px;">Stratum V1 Connection</div>
+        <pre class="mono">Stratum V1 TCP: stratum+tcp://127.0.0.1:3333
+Algorithm: Double SHA-256 (Bitcoin-compatible Stratum V1)
+Username: &lt;YOUR_OXC_ADDRESS&gt;.&lt;WORKER_NAME&gt;
+Password: x
+Note: Pool API never stores payout private keys.</pre>
+      </section>
+    </main>
+  </div>
+  <script>
+    function showTab(name, el) {
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      el.classList.add("active");
+      ["overview", "ledger", "connect"].forEach(t => {
+        document.getElementById("tab-" + t).style.display = t === name ? "block" : "none";
+      });
+    }
+    async function refreshAll() {
+      const api = document.getElementById("apiBase").value.replace(/\/+$/, "");
+      const pool = document.getElementById("poolBase").value.replace(/\/+$/, "");
+      try {
+        const h = await fetch(pool + "/health").then(r => r.json());
+        document.getElementById("poolStatus").textContent = (h.status || "ok").toUpperCase();
+        document.getElementById("poolShares").textContent = h.shares ?? 0;
+        const led = await fetch(pool + "/api/v1/ledger").then(r => r.json());
+        document.getElementById("ledgerOut").textContent = JSON.stringify(led, null, 2);
+      } catch (e) {
+        document.getElementById("poolStatus").textContent = "OFFLINE";
+      }
+      try {
+        const c = await fetch(api + "/api/v1/chain/info").then(r => r.json());
+        document.getElementById("chainHeight").textContent = "#" + c.tip_height;
+      } catch { document.getElementById("chainHeight").textContent = "OFFLINE"; }
+    }
+    async function lookupWorker() {
+      const pool = document.getElementById("poolBase").value.replace(/\/+$/, "");
+      const w = document.getElementById("workerInput").value.trim();
+      if (!w) return;
+      try {
+        const d = await fetch(pool + "/api/v1/workers/" + encodeURIComponent(w)).then(r => r.json());
+        document.getElementById("workerOut").textContent = JSON.stringify(d, null, 2);
+      } catch (e) {
+        document.getElementById("workerOut").textContent = "Unavailable: " + e.message;
+      }
+    }
+    refreshAll();
+    setInterval(refreshAll, 5000);
+  </script>
+</body>
+
+</html>

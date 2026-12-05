@@ -1,0 +1,24 @@
+; OXCoin Global DNS Zone Template (Replace ${OXC_DOMAIN} and ${SERVER_*_IP} before use)
+; Security: Admin API, Node RPC, and Private Control Plane MUST NOT be exposed in public DNS.
+
+$ORIGIN ${OXC_DOMAIN}.
+$TTL 300
+
+@           IN  A       ${SERVER_04_PUBLIC_IPV4}
+www         IN  CNAME   @
+explorer    IN  A       ${SERVER_04_PUBLIC_IPV4}
+api         IN  A       ${SERVER_04_PUBLIC_IPV4}
+docs        IN  A       ${SERVER_04_PUBLIC_IPV4}
+downloads   IN  A       ${SERVER_04_PUBLIC_IPV4}
+mining      IN  A       ${SERVER_03_PUBLIC_IPV4}
+pool        IN  A       ${SERVER_03_PUBLIC_IPV4}
+seed1       IN  A       ${SERVER_01_PUBLIC_IPV4}
+seed2       IN  A       ${SERVER_02_PUBLIC_IPV4}
+testnet     IN  A       ${TESTNET_PUBLIC_IPV4}
+
+; CAA / Email Security
+@           IN  CAA     0 issue "letsencrypt.org"
+@           IN  MX      10 ${OXC_MX_HOST}.
+@           IN  TXT     "v=spf1 mx -all"
+_dmarc      IN  TXT     "v=DMARC1; p=reject; rua=mailto:security@${OXC_DOMAIN}"
+

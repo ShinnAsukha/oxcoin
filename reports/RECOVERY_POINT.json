@@ -1,0 +1,29 @@
+{
+  "recovery_point_id": "oxc-rp-20261205T111800Z",
+  "created_at_utc": "2026-12-05T11:18:00Z",
+  "workspace": "E:\\OXC\\OXCoin",
+  "upstream": {
+    "repository": "https://github.com/bitcoin/bitcoin.git",
+    "release_tag": "v32.1",
+    "commit_sha1": "f0de87f040621468b956f01f526a43a010310501",
+    "patch_file": "releases/0001-oxcoin-v32.1-network-identity.patch"
+  },
+  "docker_volumes": [
+    "docker_oxc-node-1-data",
+    "docker_oxc-node-2-data",
+    "docker_oxc-node-3-data"
+  ],
+  "compiled_binaries": {
+    "oxc-admin-api.exe": "2c164d0978b99f36e8f184caa8e95cecc3de52346c0fcaffeccd2670b68329f8",
+    "oxc-dev-miner.exe": "9301328ced341b9d2723b6bb9d0551c40ca1c53a33791feea0944dc45f18978f",
+    "oxc-indexer.exe": "a4323a460fe7ea5592103adb43ddf5908126d28108e144c22706f7b662eb59de",
+    "oxc-mining-gateway.exe": "1543f33db5e594798feeabbb8dfc16880db0c8bf4dacb34f16212bc87aeef8e5",
+    "oxc-mining-pool.exe": "77168e3e517d7263797fdf2ee5820d725effb6ed4cf27256a64b76c195714727",
+    "oxc-node-agent.exe": "c7069de39c635e7c2f4c53c117f0354c0712135e90890d9e2cfbeb8a3bcd4d33",
+    "oxc-public-api.exe": "cc1ae3f17c782d330194f46f1f200e60981275411a5ae1520120989d279c1932",
+    "oxc-wallet-desktop.exe": "205402bf027b113c7219aa0f13a69a2616dc94a50f73db968e90c77e7b0e2579",
+    "oxc-wallet.exe": "7c2cd1e518ebcbcebb8acfd81f9cc27ba224f112460bf4741a2548196802f3eb"
+  },
+  "secrets_excluded": true
+}
+

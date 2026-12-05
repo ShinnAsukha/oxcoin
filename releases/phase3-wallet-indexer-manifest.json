@@ -1,0 +1,35 @@
+{
+  "release": "oxcoin-phase3-wallet-indexer",
+  "version": "v0.3.0-regtest",
+  "created_at_utc": "2026-12-04T22:56:00Z",
+  "status": "REGTEST_ONLY_NOT_MAINNET",
+  "verification": {
+    "wallet_core_go_tests": "PASS",
+    "indexer_go_tests": "PASS",
+    "public_api_go_tests": "PASS",
+    "phase3_regtest_integration": "PASS"
+  },
+  "sha256_checksums": {
+    "wallet-core/go.mod": "6f61c885192cfd416fd98da2b036ea4fe97678d33a39a4ed1cab8d1d25c336b5",
+    "wallet-core/pkg/bech32/bech32.go": "8e57798f95983bf83c321e384f9fb6de88686037b31fc07318b5ac43ef82a40d",
+    "wallet-core/pkg/network/network.go": "02f85f31af09ad00cb48703f0e13aa378a2b914b9f98d1b2ae89c35e153a5d72",
+    "wallet-core/pkg/network/network_test.go": "c2b921f0812de0e03f7777aa064b1e04cb131095b94bc58c25f73ee17714adb1",
+    "wallet-core/pkg/secrets/secrets.go": "a8599cafca32bceb2a6786cbf6ae0610aee3ccf43229280cce10ea664e074a1a",
+    "wallet-core/pkg/hd/hd.go": "e76b1dc4678905ae9eafff3227f291bc1bbd4ebe9bc74f30e9302dd38a865617",
+    "wallet-core/pkg/hd/hd_test.go": "4e37dbbe744e1bf49f8e12e90d8504ff102c14cf95d41354ac6686200c030980",
+    "wallet-core/pkg/tx/tx.go": "cc65b8b9c820bb9368d72f639528c8c06a16ca7040ed89508c6a479aa4837f2a",
+    "wallet-core/pkg/tx/tx_test.go": "35c784c7a387192a22dc5d8d10092f4b787bd3edbf0da201277a43544bbc4c68",
+    "wallet-core/cmd/oxc-wallet/main.go": "3c765255030c55593cc1e60d9e6122727f5bed11f03f9165b8f447b31e1fbb12",
+    "indexer/go.mod": "bf0ed57da450c1dc791bb252b177bee67cc2189e5b4a05c36910038b96539f2d",
+    "indexer/pkg/rpc/client.go": "6d17612db74cafdd8d94150cc598d94a4ef90afc1082a218436b4cf8ebedaf70",
+    "indexer/pkg/store/store.go": "8744d0edc40ba8cbfa053a5641087076e4aa0e25548dfc790e0455e2b127a4d7",
+    "indexer/pkg/store/store_test.go": "de8833e26c7cac556f649f15412a4d72d96b55e1ca77b249dfcb85c91099f14b",
+    "indexer/cmd/indexer/main.go": "48ae12f8ad5ffe2dac8027baca176af84405d3368268226922bad6b803a67a34",
+    "public-api/go.mod": "04d6155387a5fb448da08862a31cb34124b949119cb3d27352a311cd54aeb0e9",
+    "public-api/internal/ratelimit/limiter.go": "54867a74e446e76335324eaf74e3eca7724695fe622a97bb34e5b44ee9c6ea53",
+    "public-api/internal/server/server.go": "d1dae4df44d71547996ef86978a445f5e39af81a4cc17f9ecdcd6761a54e5a6a",
+    "public-api/internal/server/server_test.go": "43af44aaf2105099245bb6ec39a7049b5693b766be4114440182b557c8268087",
+    "public-api/cmd/public-api/main.go": "dba4aebc435b53500e7059f672f6ef7d13553d7cf3851e69bceb8111546b4628",
+    "tests/test_phase3_wallet_indexer.py": "648f0bc6c2ad7c24209471f0791eac8cfe93b8c473ff3cce1b2725a8f2e73cfa"
+  }
+}

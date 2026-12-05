@@ -1,0 +1,100 @@
+openapi: 3.1.0
+info:
+  title: OXCoin (OXC) Public API
+  version: 1.0.0
+  description: Rate-limited, read-only blockchain explorer and raw transaction broadcast API for OXCoin.
+servers:
+  - url: http://127.0.0.1:19410
+    description: Local Regtest Public API
+paths:
+  /api/v1/health:
+    get:
+      summary: Health & network identity check
+      responses:
+        "200":
+          description: Service is healthy
+  /api/v1/chain/info:
+    get:
+      summary: Current indexed chain tip and UTXO/reorg counters
+      responses:
+        "200":
+          description: Chain status summary
+  /api/v1/blocks:
+    get:
+      summary: List recent indexed blocks (newest first)
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Recent blocks list
+  /api/v1/mempool:
+    get:
+      summary: List unconfirmed transaction IDs currently in oxcoind mempool
+      responses:
+        "200":
+          description: Mempool txid list
+  /api/v1/blocks/{id}:
+    get:
+      summary: Get block by height or hash
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Indexed block metadata
+        "404":
+          description: Block not found
+  /api/v1/tx/{txid}:
+    get:
+      summary: Get transaction metadata by txid
+      parameters:
+        - name: txid
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Indexed transaction metadata
+        "404":
+          description: Transaction not found
+  /api/v1/address/{addr}:
+    get:
+      summary: Get OXCoin Bech32 address balance (in satoshis) and active UTXOs
+      parameters:
+        - name: addr
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Address summary
+        "400":
+          description: Invalid or cross-network (e.g., Bitcoin bc1) address
+  /api/v1/tx/broadcast:
+    post:
+      summary: Broadcast a signed raw OXCoin transaction hex
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [raw_hex]
+              properties:
+                raw_hex:
+                  type: string
+      responses:
+        "200":
+          description: Transaction accepted and txid returned
+        "400":
+          description: Invalid hex or malformed request
+

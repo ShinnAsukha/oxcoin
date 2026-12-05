@@ -1,0 +1,56 @@
+{
+  "run_id": "utc-20261204T221512Z-d5ebb0bf",
+  "started_at_utc": "2026-12-04T22:15:12.836136+00:00",
+  "environment": "local-docker-regtest",
+  "blockchain_core_commit": "f0de87f040621468b956f01f526a43a010310501",
+  "summary": {
+    "PASS": 5,
+    "FAIL": 1,
+    "BLOCKED": 0,
+    "NOT_TESTED": 0
+  },
+  "results": [
+    {
+      "name": "Upstream Pin Verification",
+      "category": "security",
+      "status": "PASS",
+      "duration_ms": 0,
+      "detail": "Pinned to Bitcoin Core v32.1 (f0de87f04062)"
+    },
+    {
+      "name": "Tokenomics & Supply Invariants",
+      "category": "consensus",
+      "status": "PASS",
+      "duration_ms": 151,
+      "detail": "OK"
+    },
+    {
+      "name": "3-Node Regtest Genesis & RPC Health",
+      "category": "blockchain",
+      "status": "PASS",
+      "duration_ms": 54,
+      "detail": "3 nodes online; genesis=5fc2814319449273...; heights={'oxc-node-1': 158, 'oxc-node-2': 159, 'oxc-node-3': 159}"
+    },
+    {
+      "name": "P2P Peer Mesh Connectivity",
+      "category": "network",
+      "status": "PASS",
+      "duration_ms": 12,
+      "detail": "oxc-node-1 connected to 2 peers"
+    },
+    {
+      "name": "Bech32 (roxc1), Mining, UTXO Transfer & 3-Node Sync",
+      "category": "blockchain",
+      "status": "FAIL",
+      "duration_ms": 30050,
+      "detail": "Nodes out of sync: n1=167, n2=188, n3=188"
+    },
+    {
+      "name": "Cross-Network Address Isolation",
+      "category": "security",
+      "status": "PASS",
+      "duration_ms": 2,
+      "detail": "Bitcoin mainnet bc1 address properly rejected (isvalid=false)"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "release": "oxcoin-phase4-explorer-agent-sdk",
+  "version": "v0.4.0-regtest",
+  "created_at_utc": "2026-12-04T22:56:00Z",
+  "status": "REGTEST_ONLY_NOT_MAINNET",
+  "verification": {
+    "node_agent_go_tests": "PASS",
+    "phase4_regtest_integration": "PASS"
+  },
+  "sha256_checksums": {
+    "node-agent/go.mod": "766c8c3ccebb9ad22f9ecb7bf5c73119a9df0e7ecd22d04e687b9296d62fcce5",
+    "node-agent/internal/agent/agent.go": "dc0d9ca7cb78c286b13e50da97875f8b2b8dac68d7d5e92eb6b935c972e02f7c",
+    "node-agent/internal/agent/agent_test.go": "7dbfb9c4537d7653f4f230c4a587592a2f222ab9775709004ad44d0670359d6d",
+    "node-agent/cmd/node-agent/main.go": "3bd5ec26e16084eee3af63bdc3b748d87729c4cc4bc9d202d67cb807337cc262",
+    "explorer/index.html": "aec36b5b1cbccd64481bdbcf00f7a3299b42b322b9ba9553ac4633e55d30e6e7",
+    "developer-sdk/openapi.yaml": "18b2b7e436ba4c0a852b33b5f1f4c930588f63717514de8042d91de1a040bd61",
+    "developer-sdk/python/oxcoin_sdk.py": "ba72410fd50153f6dc733a083ffdacb5b3ab812cd93453105d792222ca314a52",
+    "tests/test_phase4_node_agent_sdk.py": "5d9591f4f7784d468a66a4a141e3a5f063e885ae658fc7d781646212388f4eed"
+  }
+}

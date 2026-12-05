@@ -1,0 +1,197 @@
+{
+  "run_id": "utc2-20261205T112114Z-9b7ae714",
+  "mode": "full",
+  "started_at_utc": "2026-12-05T11:21:14.504595+00:00",
+  "ended_at_utc": "2026-12-05T11:21:22.327416+00:00",
+  "os": "Windows 10",
+  "network_type": "regtest",
+  "upstream_commit": "f0de87f040621468b956f01f526a43a010310501",
+  "summary": {
+    "PASS": 17,
+    "FAIL": 0,
+    "BLOCKED": 2,
+    "NOT_TESTED": 1
+  },
+  "results": [
+    {
+      "name": "Go Tests: wallet-core",
+      "category": "go-unit",
+      "command": "go test ./...",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 770,
+      "detail": "ok  \tgithub.com/oxcoin/wallet-core/pkg/tx\t(cached)"
+    },
+    {
+      "name": "Go Tests: wallet-desktop",
+      "category": "go-unit",
+      "command": "go test ./...",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 844,
+      "detail": "ok  \tgithub.com/oxcoin/wallet-desktop/internal/app\t0.034s"
+    },
+    {
+      "name": "Go Tests: indexer",
+      "category": "go-unit",
+      "command": "go test ./...",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 501,
+      "detail": "ok  \tgithub.com/oxcoin/indexer/pkg/store\t(cached)"
+    },
+    {
+      "name": "Go Tests: public-api",
+      "category": "go-unit",
+      "command": "go test ./...",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 862,
+      "detail": "ok  \tgithub.com/oxcoin/public-api/internal/server\t0.020s"
+    },
+    {
+      "name": "Go Tests: node-agent",
+      "category": "go-unit",
+      "command": "go test ./...",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 624,
+      "detail": "ok  \tgithub.com/oxcoin/node-agent/internal/agent\t(cached)"
+    },
+    {
+      "name": "Go Tests: admin-api",
+      "category": "go-unit",
+      "command": "go test ./...",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 737,
+      "detail": "ok  \tgithub.com/oxcoin/admin-api/internal/server\t0.027s"
+    },
+    {
+      "name": "Go Tests: mining-gateway",
+      "category": "go-unit",
+      "command": "go test ./...",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 453,
+      "detail": "ok  \tgithub.com/oxcoin/mining-gateway/internal/stratum\t(cached)"
+    },
+    {
+      "name": "Go Tests: mining-pool",
+      "category": "go-unit",
+      "command": "go test ./...",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 419,
+      "detail": "ok  \tgithub.com/oxcoin/mining-pool/internal/ledger\t(cached)"
+    },
+    {
+      "name": "Go Tests: merged-mining",
+      "category": "go-unit",
+      "command": "go test ./...",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 337,
+      "detail": "ok  \tgithub.com/oxcoin/merged-mining/pkg/auxpow\t(cached)"
+    },
+    {
+      "name": "Go Tests: developer-sdk/go",
+      "category": "go-unit",
+      "command": "go test ./...",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 411,
+      "detail": "ok  \tgithub.com/oxcoin/sdk-go\t(cached)"
+    },
+    {
+      "name": "Security & Invariant Audit",
+      "category": "security",
+      "command": "C:\\Users\\adaly\\AppData\\Local\\Programs\\Python\\Python311\\python.exe E:\\OXC\\OXCoin\\scripts\\security_audit.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 134,
+      "detail": "}"
+    },
+    {
+      "name": "Network Identity & Bitcoin Isolation",
+      "category": "security",
+      "command": "C:\\Users\\adaly\\AppData\\Local\\Programs\\Python\\Python311\\python.exe E:\\OXC\\OXCoin\\scripts\\verify_network_identity.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 63,
+      "detail": "}"
+    },
+    {
+      "name": "Genesis 80-Byte PoW Verification",
+      "category": "consensus",
+      "command": "C:\\Users\\adaly\\AppData\\Local\\Programs\\Python\\Python311\\python.exe E:\\OXC\\OXCoin\\scripts\\verify_genesis_params.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 142,
+      "detail": "}"
+    },
+    {
+      "name": "ASERT Reference Vectors & Monte Carlo DAA",
+      "category": "daa",
+      "command": "C:\\Users\\adaly\\AppData\\Local\\Programs\\Python\\Python311\\python.exe E:\\OXC\\OXCoin\\scripts\\asert_reference.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 74,
+      "detail": "}"
+    },
+    {
+      "name": "Monetary Security & Isolation (Regtest)",
+      "category": "monetary",
+      "command": "C:\\Users\\adaly\\AppData\\Local\\Programs\\Python\\Python311\\python.exe E:\\OXC\\OXCoin\\tests\\test_monetary_and_isolation.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 171,
+      "detail": "OK"
+    },
+    {
+      "name": "Disaster Recovery UTXO Set Integrity",
+      "category": "dr",
+      "command": "C:\\Users\\adaly\\AppData\\Local\\Programs\\Python\\Python311\\python.exe E:\\OXC\\OXCoin\\scripts\\verify_dr_backup.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 449,
+      "detail": "}"
+    },
+    {
+      "name": "Mainnet Readiness Technical Gates",
+      "category": "readiness",
+      "command": "C:\\Users\\adaly\\AppData\\Local\\Programs\\Python\\Python311\\python.exe E:\\OXC\\OXCoin\\scripts\\mainnet_readiness_check.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_ms": 733,
+      "detail": "}"
+    },
+    {
+      "name": "Physical ASIC Hardware Stratum Test",
+      "category": "hardware",
+      "command": "N/A",
+      "status": "NOT_TESTED",
+      "exit_code": 0,
+      "duration_ms": 0,
+      "detail": "No physical SHA-256 ASIC attached in primary development environment"
+    },
+    {
+      "name": "Independent Third-Party Security Audit",
+      "category": "governance",
+      "command": "N/A",
+      "status": "BLOCKED",
+      "exit_code": 0,
+      "duration_ms": 0,
+      "detail": "EXTERNAL_SECURITY_AUDIT_PENDING \u2014 requires external auditor"
+    },
+    {
+      "name": "Public Testnet 60-90 Day Soak",
+      "category": "network",
+      "command": "N/A",
+      "status": "BLOCKED",
+      "exit_code": 0,
+      "duration_ms": 0,
+      "detail": "Requires external multi-provider Linux VPS nodes and DNS seed domains"
+    }
+  ]
+}

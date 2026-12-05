@@ -1,0 +1,105 @@
+services:
+  oxc-node-1:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.core
+    image: oxcoin/core:v32.1-oxc1
+    container_name: oxc-node-1
+    command:
+      - -regtest=1
+      - -server=1
+      - -listen=1
+      - -txindex=1
+      - -fallbackfee=0.00001
+      - -rpcuser=oxcdev
+      - -rpcpassword=oxcdev_regtest_only_secret
+      - -rpcbind=0.0.0.0
+      - -rpcallowip=0.0.0.0/0
+      - -port=29444
+      - -rpcport=29443
+      - -printtoconsole=1
+    ports:
+      - "29443:29443"
+      - "29444:29444"
+    volumes:
+      - oxc-node-1-data:/home/oxcoin/.oxcoin
+    networks:
+      - oxc-regtest-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  oxc-node-2:
+    image: oxcoin/core:v32.1-oxc1
+    container_name: oxc-node-2
+    depends_on:
+      - oxc-node-1
+    command:
+      - -regtest=1
+      - -server=1
+      - -listen=1
+      - -txindex=1
+      - -fallbackfee=0.00001
+      - -rpcuser=oxcdev
+      - -rpcpassword=oxcdev_regtest_only_secret
+      - -rpcbind=0.0.0.0
+      - -rpcallowip=0.0.0.0/0
+      - -port=29444
+      - -rpcport=29443
+      - -addnode=oxc-node-1:29444
+      - -printtoconsole=1
+    ports:
+      - "29543:29443"
+    volumes:
+      - oxc-node-2-data:/home/oxcoin/.oxcoin
+    networks:
+      - oxc-regtest-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  oxc-node-3:
+    image: oxcoin/core:v32.1-oxc1
+    container_name: oxc-node-3
+    depends_on:
+      - oxc-node-1
+    command:
+      - -regtest=1
+      - -server=1
+      - -listen=1
+      - -txindex=1
+      - -fallbackfee=0.00001
+      - -rpcuser=oxcdev
+      - -rpcpassword=oxcdev_regtest_only_secret
+      - -rpcbind=0.0.0.0
+      - -rpcallowip=0.0.0.0/0
+      - -port=29444
+      - -rpcport=29443
+      - -addnode=oxc-node-1:29444
+      - -addnode=oxc-node-2:29444
+      - -printtoconsole=1
+    ports:
+      - "29643:29443"
+    volumes:
+      - oxc-node-3-data:/home/oxcoin/.oxcoin
+    networks:
+      - oxc-regtest-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  oxc-node-1-data:
+  oxc-node-2-data:
+  oxc-node-3-data:
+
+networks:
+  oxc-regtest-net:
+    driver: bridge
+
